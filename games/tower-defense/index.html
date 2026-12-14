@@ -182,7 +182,8 @@ class MainScene extends Phaser.Scene {
         fontSize: '10px', color: '#8b949e'
       });
       
-      btn.on('pointerdown', () => {
+      btn.on('pointerdown', (_pointer, _localX, _localY, event) => {
+        event.stopPropagation();
         this.selectedTowerType = key;
         this.selectedTower = null;
       });
